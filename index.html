@@ -28,7 +28,6 @@ button{border:0;border-radius:9px;padding:10px 13px;font-weight:bold;cursor:poin
 .receipt h3{text-align:center;margin:0;color:var(--p);font-size:21px}.receipt .sub{text-align:center;font-size:11px;margin:4px 0 12px}
 .receipt .sep{border-top:1px dashed #999;margin:10px 0}.receipt h4{font-size:13px;margin:10px 0 5px}
 .receipt .line{display:flex;justify-content:space-between;gap:12px;font-size:12px;margin:5px 0}.receipt .line span:first-child{overflow-wrap:anywhere}
-.receipt-note{background:#54236f;color:#fff;border-radius:10px;padding:13px 15px;margin:14px 0;font: bold 16px/1.5 Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:520px){.wrap{margin-top:12px}.panel{padding:13px}.order-fields{grid-template-columns:minmax(0,1fr) 56px 32px;gap:6px}.order select,.order input{font-size:12px;padding:10px 7px}}
 @media print{body{background:#fff}.no-print,header,.entry{display:none!important}.wrap{margin:0;padding:0}.panel{box-shadow:none;padding:0}.receipt{border:0;margin:0 auto;max-width:100%}}
 </style><link href="manifest.webmanifest" rel="manifest"/>
@@ -126,7 +125,7 @@ function getPeople(){
 }
 function refresh(){
  const people=getPeople(),valid=people.filter(p=>p.name||p.orders.length);
- document.getElementById("receiptPeople").innerHTML=(valid.length?valid.map((p,i)=>`<h4>${esc(p.name||"Pemesan "+(i+1))}</h4>${p.orders.length?p.orders.map(o=>`<div class="line"><span>${esc(o.item)}</span><strong>× ${o.qty}</strong></div>`).join(""):'<p style="font-size:11px">Belum ada rincian pesanan</p>'}`).join(""):"<p>Belum ada pemesan.</p>")+(document.getElementById("orderNote").value.trim()?`<div class="receipt-note"><strong>CATATAN PEMESANAN</strong><br>${esc(document.getElementById("orderNote").value.trim())}</div>`:"");
+ document.getElementById("receiptPeople").innerHTML=(valid.length?valid.map((p,i)=>`<h4>${esc(p.name||"Pemesan "+(i+1))}</h4>${p.orders.length?p.orders.map(o=>`<div class="line"><span>${esc(o.item)}</span><strong>× ${o.qty}</strong></div>`).join(""):'<p style="font-size:11px">Belum ada rincian pesanan</p>'}`).join(""):"<p>Belum ada pemesan.</p>")+(document.getElementById("orderNote").value.trim()?`<p style="font-size:11px;margin:12px 0;white-space:pre-wrap"><strong>Catatan Pemesanan:</strong> ${esc(document.getElementById("orderNote").value.trim())}</p>`:"");
  document.getElementById("imagePreview").hidden=true;
 }
 function renumber(){[...document.querySelectorAll(".person")].forEach((el,i)=>el.querySelector(".person-head strong").textContent="PEMESAN "+(i+1));}
@@ -135,12 +134,6 @@ function makeOrderImage(){
  if(!people.length||!people.some(p=>p.orders.length)){alert("Masukkan minimal satu pemesan dan satu pesanan.");return null;}
  const canvas=document.createElement("canvas"),ctx=canvas.getContext("2d");
  const width=900,pad=58,lineH=42,content=[];
- const noteFont="bold 30px Arial",noteLineH=40,notePadX=22,notePadY=18;
- function wrapNote(text,maxWidth){
-   ctx.font=noteFont;const lines=[];let line="";
-   String(text).split(/\s+/).forEach(word=>{const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;});
-   if(line)lines.push(line);return lines;
- }
  content.push({type:"title",text:"JorTian Food"},{type:"sub",text:"DAFTAR PEMESANAN"},{type:"tagline",text:"Pesanan dari "+people.map(p=>p.name).filter(Boolean).join(", ")},{type:"rule"});
  people.forEach((p,i)=>{
    content.push({type:"person",text:p.name||("Pemesan "+(i+1))});
@@ -151,10 +144,7 @@ function makeOrderImage(){
  const orderNote=document.getElementById("orderNote").value.trim();
  if(orderNote) content.push({type:"note",text:"Catatan Pemesanan: "+orderNote});
  content.push({type:"rule"},{type:"thanks",text:"Terima kasih telah memesan di JorTian Food"});
- let height=pad*2+content.reduce((sum,x)=>{
-   if(x.type==="note") return sum+notePadY*2+wrapNote(x.text,width-2*pad-notePadX*2).length*noteLineH+18;
-   return sum+(x.type==="title"?78:x.type==="sub"?48:x.type==="tagline"?48:x.type==="person"?54:x.type==="rule"?28:x.type==="thanks"?55:x.type==="space"?18:lineH);
- },0);
+ let height=pad*2+content.reduce((sum,x)=>sum+(x.type==="title"?78:x.type==="sub"?48:x.type==="tagline"?48:x.type==="person"?54:x.type==="rule"?28:x.type==="thanks"?55:x.type==="space"?18:x.type==="note"?Math.max(42,Math.ceil(ctx.measureText(x.text).width/(width-2*pad))*30):lineH),0);
  canvas.width=width;canvas.height=height;
  ctx.fillStyle="#f6f0f9";ctx.fillRect(0,0,width,height);
  ctx.fillStyle="#54236f";ctx.fillRect(0,0,width,210);
@@ -174,13 +164,7 @@ function makeOrderImage(){
      ctx.font="bold 25px Arial";ctx.textAlign="right";ctx.fillText("× "+x.qty,width-pad,y);
      y+=Math.max(1,lines.length)*lineH;
    }
-   else if(x.type==="note"){
-     const boxX=pad,boxW=width-2*pad,lines=wrapNote(x.text,boxW-notePadX*2),boxH=notePadY*2+lines.length*noteLineH;
-     ctx.fillStyle="#54236f";ctx.beginPath();ctx.roundRect(boxX,y-24,boxW,boxH,18);ctx.fill();
-     ctx.fillStyle="#ffffff";ctx.font=noteFont;ctx.textAlign="left";
-     lines.forEach((ln,i)=>ctx.fillText(ln,boxX+notePadX,y+notePadY+i*noteLineH));
-     y+=boxH+18;
-   }
+   else if(x.type==="note"){ctx.fillStyle="#54236f";ctx.font="bold 22px Arial";ctx.textAlign="left";const words=x.text.split(/\s+/);let line="";words.forEach(w=>{const t=line?line+" "+w:w;if(ctx.measureText(t).width>width-2*pad&&line){ctx.fillText(line,pad,y);y+=30;line=w;}else line=t;});if(line){ctx.fillText(line,pad,y);y+=30;}}
    else if(x.type==="empty"){ctx.fillStyle="#766e7b";ctx.font="italic 21px Arial";ctx.textAlign="left";ctx.fillText(x.text,pad,y);y+=lineH;}
    else if(x.type==="space"){y+=18;}
    else if(x.type==="thanks"){ctx.fillStyle="#54236f";ctx.font="bold 22px Arial";ctx.textAlign="center";ctx.fillText(x.text,width/2,y);y+=55;}
@@ -203,7 +187,7 @@ async function shareImage(){
 addPerson();refresh();
 </script><script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=buyer-simple-order-v5-1").catch(()=>{}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=buyer-simple-order-v5").catch(()=>{}));
 }
 </script>
 <script>
