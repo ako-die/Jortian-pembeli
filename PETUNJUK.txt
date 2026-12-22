@@ -1,0 +1,7 @@
+JT Food Pembeli V5 - Simple Order
+
+Kategori di form pembeli dihapus. Setiap baris hanya berisi Pesanan dan Jumlah. Catatan Pemesanan tetap tersedia. Splash screen gambar asli tetap ditampilkan saat halaman dibuka.
+
+Untuk instalasi PWA: unggah seluruh isi ZIP ke GitHub Pages/hosting HTTPS, buka situs di Chrome Android, lalu pilih Install app / Tambahkan ke layar utama.
+
+Catatan: Android dapat menampilkan ikon aplikasi sebentar saat proses membuka aplikasi (splash bawaan sistem); ini dikendalikan Android dan tidak bisa dihilangkan dari file web. Setelah itu aplikasi langsung menampilkan splash screen JorTian Food.
