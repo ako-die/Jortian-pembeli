@@ -1,5 +1,5 @@
-const CACHE_NAME = "jt-food-pembeli-simple-order-v5-3";
-const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192-v53.png", "./icon-512-v53.png"];
+const CACHE_NAME = "jt-food-pembeli-simple-order-v5-4";
+const CORE = ["./", "./index.html", "./manifest.webmanifest", "./icon-192-v54.png", "./icon-512-v54.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });
