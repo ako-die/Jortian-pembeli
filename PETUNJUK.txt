@@ -12,3 +12,5 @@ Admin: admin
 Admin dapat mengelola menu Makanan, Minuman, dan Cemilan. Data katalog disimpan di localStorage browser/perangkat ini. Tanpa Google Apps Script/database online, perubahan katalog tidak otomatis tersinkron ke HP lain.
 
 PENTING: Ikon gembok hanya penanda akses Admin. Password yang tertanam di HTML bukan keamanan produksi. Gunakan hanya untuk prototipe/pengujian.
+
+Revisi: halaman Login Pembeli dan Login Admin memakai latar gradasi ungu-pink dan kartu putih mengikuti halaman pilihan akses.

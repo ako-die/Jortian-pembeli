@@ -49,6 +49,21 @@ button{border:0;border-radius:9px;padding:10px 13px;font-weight:bold;cursor:poin
 #jtStart:focus-visible{outline:3px solid #fff}
 body.jt-waiting{overflow:hidden}
 </style>
+
+<style id="jt-login-design-v2">
+.auth-wrap{min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 20px;background:linear-gradient(155deg,#4b1686 0%,#8528a8 48%,#d34eaa 100%)}
+.auth-card{box-sizing:border-box;width:100%;max-width:600px;background:#fffaff;border-radius:34px;padding:42px 38px 36px;box-shadow:0 16px 38px #260b3b38;color:#54236f}
+.auth-brand{text-align:center;font-size:clamp(30px,6vw,44px);font-weight:800;line-height:1.2;margin:0 0 12px;color:#54236f}
+.auth-subtitle{text-align:center;font-size:clamp(14px,3vw,19px);font-weight:700;color:#77717b;margin:0 0 34px}
+.auth-card h2{font-size:clamp(20px,4vw,26px);margin:0 0 20px;color:#54236f}
+.auth-card label{font-size:15px;margin:14px 0 8px;color:#77717b}
+.auth-card input{box-sizing:border-box;width:100%;min-height:62px;border:2px solid #e8e3eb;border-radius:17px;padding:14px 18px;font-size:18px;background:#fff}
+.auth-submit{display:block;width:100%;min-height:62px;margin-top:24px;border-radius:17px;background:#54236f;color:white;font-size:20px;font-weight:800}
+.auth-back{display:block;width:100%;min-height:48px;margin-top:12px;border-radius:15px;background:#f3e8f6;color:#54236f;font-size:15px;font-weight:700}
+.auth-card .muted{text-align:center;margin-top:12px}
+@media(max-width:520px){.auth-card{padding:38px 24px 30px;border-radius:30px}.auth-subtitle{margin-bottom:30px}.auth-card input{min-height:60px}}
+</style>
+
 </head>
 <body class="jt-waiting">
 <div aria-label="Splash screen JT Food" id="jtSplash">
@@ -64,8 +79,8 @@ body.jt-waiting{overflow:hidden}
   <button class="access-admin" onclick="openAdminLogin()">🔒 Masuk sebagai Admin</button>
  </div>
 </section>
-<section id="loginScreen" class="wrap" hidden><div class="panel" style="max-width:430px;margin:28px auto"><h1 style="text-align:center;color:#54236f">🛍️ JorTian Food</h1><h2>Login Pembeli</h2><label>Password Pembeli</label><input id="buyerPass" type="password" autocomplete="current-password" placeholder="Masukkan password pembeli" onkeydown="if(event.key==='Enter')loginBuyer()"><button class="primary" style="width:100%;margin-top:14px" onclick="loginBuyer()">Masuk</button><button class="soft" style="width:100%;margin-top:9px" onclick="backLogin()">Kembali</button><p class="muted" id="loginMsg"></p></div></section>
-<section id="adminLogin" class="wrap" hidden><div class="panel" style="max-width:430px;margin:28px auto"><h2>Login Admin</h2><label>Password Admin</label><input id="adminPass" type="password" autocomplete="current-password" placeholder="Masukkan password admin" onkeydown="if(event.key==='Enter')loginAdmin()"><div class="actions" style="margin-top:14px"><button class="primary" onclick="loginAdmin()">Masuk Admin</button><button class="soft" onclick="backLogin()">Kembali</button></div><p class="muted" id="adminMsg"></p></div></section>
+<section id="loginScreen" class="auth-wrap" hidden><div class="auth-card"><div class="auth-brand">🍜 JorTian Food</div><p class="auth-subtitle">Selamat datang, silakan masukkan password</p><h2>Login Pembeli</h2><label for="buyerPass">Password Pembeli</label><input id="buyerPass" type="password" autocomplete="current-password" placeholder="Masukkan password pembeli" onkeydown="if(event.key==='Enter')loginBuyer()"><button class="auth-submit" onclick="loginBuyer()">Masuk</button><button class="auth-back" onclick="backLogin()">← Kembali ke pilihan akses</button><p class="muted" id="loginMsg"></p></div></section>
+<section id="adminLogin" class="auth-wrap" hidden><div class="auth-card"><div class="auth-brand">🍜 JorTian Food</div><p class="auth-subtitle">Area khusus pengelola menu</p><h2>🔒 Login Admin</h2><label for="adminPass">Password Admin</label><input id="adminPass" type="password" autocomplete="current-password" placeholder="Masukkan password admin" onkeydown="if(event.key==='Enter')loginAdmin()"><button class="auth-submit" onclick="loginAdmin()">Masuk Admin</button><button class="auth-back" onclick="backLogin()">← Kembali ke pilihan akses</button><p class="muted" id="adminMsg"></p></div></section>
 <section id="adminScreen" class="wrap" hidden><div class="panel"><div class="actions"><h2 style="flex:1">Kelola Daftar Menu</h2><button class="soft" onclick="logout()">Keluar</button></div><p class="muted">Menu disimpan di perangkat/browser ini.</p><div id="adminCategories"></div></div></section>
 <div class="wrap" id="buyerApp" hidden>
 <section class="panel entry">
