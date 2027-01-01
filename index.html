@@ -30,6 +30,14 @@ button{border:0;border-radius:9px;padding:10px 13px;font-weight:bold;cursor:poin
 .receipt-note{background:#54236f;color:#fff;border-radius:10px;padding:13px 15px;margin:14px 0;font: bold 16px/1.5 Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
 @media(max-width:520px){.wrap{margin-top:12px}.panel{padding:13px}.order-fields{grid-template-columns:minmax(0,1fr) 56px 32px;gap:6px}.order select,.order input{font-size:12px;padding:10px 7px}}
 @media print{body{background:#fff}.no-print,header,.entry{display:none!important}.wrap{margin:0;padding:0}.panel{box-shadow:none;padding:0}.receipt{border:0;margin:0 auto;max-width:100%}}
+.access-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 18px;background:linear-gradient(155deg,#4b1686 0%,#8528a8 48%,#d34eaa 100%)}
+.access-card{width:100%;max-width:600px;background:#fffaff;border-radius:34px;padding:48px 38px 44px;text-align:center;box-shadow:0 16px 38px #260b3b38}
+.access-card h1{font-size:clamp(28px,6vw,42px);color:#54236f;margin:0 0 12px;font-weight:800}
+.access-card p{font-size:clamp(15px,3vw,21px);font-weight:700;color:#77717b;margin:0 0 40px}
+.access-card button{display:block;width:100%;min-height:76px;border-radius:27px;font-size:clamp(17px,3.7vw,25px);font-weight:800;margin-top:22px;padding:15px 12px}
+.access-buyer{color:white;background:linear-gradient(110deg,#8120a6,#e62c83);box-shadow:0 9px 20px #bd3a9b35}
+.access-admin{color:#54236f;background:#f5e8f7;border:3px solid #d6a5df}
+@media(max-width:520px){.access-card{padding:42px 22px 34px;border-radius:30px}.access-card p{margin-bottom:32px}.access-card button{min-height:68px;border-radius:24px}}
 </style><link href="manifest.webmanifest" rel="manifest"/>
 <meta content="#54236f" name="theme-color"/>
 <link href="icon-192-v54.png" rel="icon" sizes="192x192" type="image/png"/>
@@ -48,7 +56,15 @@ body.jt-waiting{overflow:hidden}
 <button aria-label="Mulai" id="jtStart" type="button"></button>
 </div>
 <header id="mainHeader" style="display:none"><h1>JorTian Food</h1><p>DAFTAR PEMESANAN</p></header>
-<section id="loginScreen" class="wrap" hidden><div class="panel" style="max-width:430px;margin:28px auto"><h1 id="brandLogo" style="text-align:center;color:#54236f;cursor:pointer">JorTian Food</h1><h2>Login Pembeli</h2><label>Username</label><input id="buyerUser" autocomplete="username" placeholder="Username pembeli"><label>Password</label><input id="buyerPass" type="password" autocomplete="current-password" placeholder="Password"><button class="primary" style="width:100%;margin-top:14px" onclick="loginBuyer()">Masuk</button><p class="muted" id="loginMsg"></p></div></section>
+<section id="accessScreen" class="access-wrap" hidden>
+ <div class="access-card">
+  <h1>🍜 JorTian Food</h1>
+  <p>Silakan pilih akses masuk aplikasi</p>
+  <button class="access-buyer" onclick="openBuyerLogin()">🛍️ Masuk sebagai Pembeli</button>
+  <button class="access-admin" onclick="openAdminLogin()">🔒 Masuk sebagai Admin</button>
+ </div>
+</section>
+<section id="loginScreen" class="wrap" hidden><div class="panel" style="max-width:430px;margin:28px auto"><h1 style="text-align:center;color:#54236f">🛍️ JorTian Food</h1><h2>Login Pembeli</h2><label>Username</label><input id="buyerUser" autocomplete="username" placeholder="Username pembeli"><label>Password</label><input id="buyerPass" type="password" autocomplete="current-password" placeholder="Password"><button class="primary" style="width:100%;margin-top:14px" onclick="loginBuyer()">Masuk</button><button class="soft" style="width:100%;margin-top:9px" onclick="backLogin()">Kembali</button><p class="muted" id="loginMsg"></p></div></section>
 <section id="adminLogin" class="wrap" hidden><div class="panel" style="max-width:430px;margin:28px auto"><h2>Login Admin</h2><label>Username Admin</label><input id="adminUser" autocomplete="username"><label>Password Admin</label><input id="adminPass" type="password" autocomplete="current-password"><div class="actions" style="margin-top:14px"><button class="primary" onclick="loginAdmin()">Masuk Admin</button><button class="soft" onclick="backLogin()">Kembali</button></div><p class="muted" id="adminMsg"></p></div></section>
 <section id="adminScreen" class="wrap" hidden><div class="panel"><div class="actions"><h2 style="flex:1">Kelola Daftar Menu</h2><button class="soft" onclick="logout()">Keluar</button></div><p class="muted">Menu disimpan di perangkat/browser ini.</p><div id="adminCategories"></div></div></section>
 <div class="wrap" id="buyerApp" hidden>
@@ -91,9 +107,10 @@ function deleteMenu(cat,i){if(confirm('Hapus menu ini?')){catalog[cat].splice(i,
 function refreshProductChoices(){document.querySelectorAll('.itemname').forEach(sel=>{let old=sel.value;sel.innerHTML='<option value="">Pilih menu</option>'+Object.entries(catalog).map(([c,items])=>`<optgroup label="${c}">${items.map(x=>`<option>${esc(x)}</option>`).join('')}</optgroup>`).join('');if([...sel.options].some(o=>o.value===old))sel.value=old;});}
 function loginBuyer(){if(document.getElementById('buyerUser').value==='pembeli'&&document.getElementById('buyerPass').value==='pembeli'){document.getElementById('loginScreen').hidden=true;document.getElementById('buyerApp').hidden=false;document.getElementById('mainHeader').style.display='';refreshProductChoices();}else document.getElementById('loginMsg').textContent='Username atau password salah.';}
 function loginAdmin(){if(document.getElementById('adminUser').value==='admin'&&document.getElementById('adminPass').value==='admin'){document.getElementById('adminLogin').hidden=true;document.getElementById('adminScreen').hidden=false;renderAdmin();}else document.getElementById('adminMsg').textContent='Username atau password salah.';}
-function backLogin(){document.getElementById('adminLogin').hidden=true;document.getElementById('loginScreen').hidden=false;}
-function logout(){document.getElementById('buyerApp').hidden=true;document.getElementById('adminScreen').hidden=true;document.getElementById('mainHeader').style.display='none';document.getElementById('loginScreen').hidden=false;}
-let logoTaps=0,logoTimer;document.addEventListener('click',e=>{if(e.target.id==='brandLogo'){logoTaps++;clearTimeout(logoTimer);logoTimer=setTimeout(()=>logoTaps=0,650);if(logoTaps>=2){logoTaps=0;document.getElementById('loginScreen').hidden=true;document.getElementById('adminLogin').hidden=false;}}});
+function openBuyerLogin(){document.getElementById('accessScreen').hidden=true;document.getElementById('loginScreen').hidden=false;}
+function openAdminLogin(){document.getElementById('accessScreen').hidden=true;document.getElementById('adminLogin').hidden=false;}
+function backLogin(){document.getElementById('adminLogin').hidden=true;document.getElementById('loginScreen').hidden=true;document.getElementById('accessScreen').hidden=false;}
+function logout(){document.getElementById('buyerApp').hidden=true;document.getElementById('adminScreen').hidden=true;document.getElementById('mainHeader').style.display='none';document.getElementById('loginScreen').hidden=true;document.getElementById('adminLogin').hidden=true;document.getElementById('accessScreen').hidden=false;}
 let personCount=0;
 const ORDER_API_URL="PASTE_APPS_SCRIPT_WEB_APP_URL_HERE";
 const ORDER_API_TOKEN="JTFOOD-UBAH-RAHASIA-INI";
@@ -224,7 +241,7 @@ if ("serviceWorker" in navigator) {
 <script>
 document.getElementById("jtStart")?.addEventListener("click",()=>{
   const splash=document.getElementById("jtSplash"); if(splash) splash.remove();
-  document.body.classList.remove("jt-waiting"); document.getElementById('loginScreen').hidden=false;
+  document.body.classList.remove("jt-waiting"); document.getElementById('accessScreen').hidden=false;
 });
 </script>
 </body></html>
