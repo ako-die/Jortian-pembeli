@@ -1,14 +1,14 @@
-JT FOOD PEMBELI V6 - PILIHAN AKSES
+JT FOOD PEMBELI V6 - LOGIN PASSWORD SAJA
 
-1. Buka index.html atau pasang PWA melalui GitHub Pages/hosting HTTPS.
+1. Upload seluruh isi folder ini ke root repository GitHub Pages.
 2. Tekan MULAI pada splash screen.
-3. Pilih Masuk sebagai Pembeli untuk login pembeli.
-4. Pilih Masuk sebagai Admin (ikon gembok) untuk login admin.
+3. Pilih Masuk sebagai Pembeli atau Masuk sebagai Admin (ikon gembok).
+4. Login cukup dengan password; kolom username sudah dihilangkan.
 
-Akun demo:
-Pembeli: username pembeli | password pembeli
-Admin: username admin | password admin
+Password demo:
+Pembeli: pembeli
+Admin: admin
 
 Admin dapat mengelola menu Makanan, Minuman, dan Cemilan. Data katalog disimpan di localStorage browser/perangkat ini. Tanpa Google Apps Script/database online, perubahan katalog tidak otomatis tersinkron ke HP lain.
 
-PENTING: Ikon gembok hanya penanda akses Admin. Kredensial yang tertanam di HTML/localStorage bukan keamanan produksi. Gunakan hanya untuk prototipe/pengujian, bukan data atau akses sensitif.
+PENTING: Ikon gembok hanya penanda akses Admin. Password yang tertanam di HTML bukan keamanan produksi. Gunakan hanya untuk prototipe/pengujian.
