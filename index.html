@@ -18,7 +18,7 @@ button{border:0;border-radius:9px;padding:10px 13px;font-weight:bold;cursor:poin
 .person-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.person-head strong{color:var(--p)}
 .order{display:grid;grid-template-columns:1fr;gap:5px;margin:12px 0 15px}
 .order label{font-size:11px}.order select,.order input{width:100%;min-width:0;padding:10px 9px;border:1px solid var(--line);border-radius:9px;background:white;font-size:13px;font-family:inherit}
-.order-fields{display:grid;grid-template-columns:minmax(0,1fr) 58px 34px;gap:7px;align-items:end}.order-fields label{font-size:11px}.remove{padding:10px 6px;min-height:38px}
+.order-fields{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:9px;align-items:end}.order-fields label{font-size:11px}.remove{padding:10px 6px;min-height:38px}
 .addorder{font-size:12px;padding:9px 11px}
 .actions{display:flex;gap:9px;flex-wrap:wrap}.actions button{flex:1}
 .muted{font-size:12px;color:var(--muted);line-height:1.5}
@@ -28,7 +28,7 @@ button{border:0;border-radius:9px;padding:10px 13px;font-weight:bold;cursor:poin
 .receipt .sep{border-top:1px dashed #999;margin:10px 0}.receipt h4{font-size:13px;margin:10px 0 5px}
 .receipt .line{display:flex;justify-content:space-between;gap:12px;font-size:12px;margin:5px 0}.receipt .line span:first-child{overflow-wrap:anywhere}
 .receipt-note{background:#54236f;color:#fff;border-radius:10px;padding:13px 15px;margin:14px 0;font: bold 16px/1.5 Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
-@media(max-width:520px){.wrap{margin-top:12px}.panel{padding:13px}.order-fields{grid-template-columns:minmax(0,1fr) 56px 32px;gap:6px}.order select,.order input{font-size:12px;padding:10px 7px}}
+@media(max-width:520px){.wrap{margin-top:12px}.panel{padding:13px}.order-fields{grid-template-columns:minmax(0,1fr) 64px;gap:7px}.order select,.order input{font-size:12px;padding:10px 7px}}
 @media print{body{background:#fff}.no-print,header,.entry{display:none!important}.wrap{margin:0;padding:0}.panel{box-shadow:none;padding:0}.receipt{border:0;margin:0 auto;max-width:100%}}
 .access-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 18px;background:linear-gradient(155deg,#4b1686 0%,#8528a8 48%,#d34eaa 100%)}
 .access-card{width:100%;max-width:600px;background:#fffaff;border-radius:34px;padding:48px 38px 44px;text-align:center;box-shadow:0 16px 38px #260b3b38}
@@ -92,7 +92,7 @@ body.jt-waiting{overflow:hidden}
 </section>
 <section class="panel entry">
 <h2>Form Daftar Pemesan</h2>
-<div class="muted">Tambahkan beberapa orang dalam satu daftar. Isi nama produk dan jumlah pesanan setiap orang.</div>
+<div class="muted">Tambahkan beberapa orang dalam satu daftar. Pilih menu Makanan, Minuman, dan Cemilan beserta jumlahnya untuk setiap pemesan.</div>
 <div id="people"></div>
 <label for="orderNote">Catatan Pemesanan</label><textarea id="orderNote" oninput="refresh()" placeholder="Contoh: pesanan diantar pukul 12.00, sambal dipisah, atau catatan lainnya"></textarea>
 <button class="soft" onclick="addPerson()">＋ Tambah Pemesan</button>
@@ -119,7 +119,7 @@ function renderAdmin(){document.getElementById('adminCategories').innerHTML=Obje
 function addMenu(cat){let v=document.getElementById('new-'+cat).value.trim();if(!v)return;catalog[cat].push(v);saveCatalog();renderAdmin();}
 function editMenu(cat,i,v){catalog[cat][i]=v.trim();saveCatalog();}
 function deleteMenu(cat,i){if(confirm('Hapus menu ini?')){catalog[cat].splice(i,1);saveCatalog();renderAdmin();}}
-function refreshProductChoices(){document.querySelectorAll('.itemname').forEach(sel=>{let old=sel.value;sel.innerHTML='<option value="">Pilih menu</option>'+Object.entries(catalog).map(([c,items])=>`<optgroup label="${c}">${items.map(x=>`<option>${esc(x)}</option>`).join('')}</optgroup>`).join('');if([...sel.options].some(o=>o.value===old))sel.value=old;});}
+function refreshProductChoices(){document.querySelectorAll('.itemname').forEach(sel=>{const cat=sel.dataset.category;const old=sel.value;const items=catalog[cat]||[];sel.innerHTML='<option value="">Pilih '+cat.toLowerCase()+'</option>'+items.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');if(items.includes(old))sel.value=old;});}
 function loginBuyer(){if(document.getElementById('buyerPass').value==='pembeli'){ document.getElementById('loginScreen').hidden=true;document.getElementById('buyerApp').hidden=false;document.getElementById('mainHeader').style.display='';refreshProductChoices();}else document.getElementById('loginMsg').textContent='Password pembeli salah.';}
 function loginAdmin(){if(document.getElementById('adminPass').value==='admin'){ document.getElementById('adminLogin').hidden=true;document.getElementById('adminScreen').hidden=false;renderAdmin();}else document.getElementById('adminMsg').textContent='Password Admin salah.';}
 function openBuyerLogin(){document.getElementById('accessScreen').hidden=true;document.getElementById('loginScreen').hidden=false;}
@@ -147,7 +147,7 @@ function saveSellerWa(){
 function orderMessage(){
  const people=getPeople().filter(p=>p.name&&p.orders.length);
  const note=document.getElementById("orderNote").value.trim();
- return people.map(p=>"Pesanan dari "+p.name+"\n"+p.orders.map(o=>"- "+o.item+" x "+o.qty).join("\n")).join("\n\n")+(note?"\n\nCatatan Pemesanan: "+note:"");
+ return people.map(p=>"Pesanan dari "+p.name+"\n"+p.orders.map(o=>"- "+o.category+": "+o.item+" x "+o.qty).join("\n")).join("\n\n")+(note?"\n\nCatatan Pemesanan: "+note:"");
 }
 function sendOrderWhatsApp(){
  const phone=(localStorage.getItem("jtfood_seller_wa")||"").replace(/\D/g,"");
@@ -160,8 +160,10 @@ function addPerson(){
  const id=++personCount,el=document.createElement("div");el.className="person";el.dataset.person=id;
  el.innerHTML=`<div class="person-head"><strong>PEMESAN ${id}</strong><button class="danger" onclick="this.closest('.person').remove();renumber();refresh()">Hapus Pemesan</button></div>
  <label>Nama Pemesan</label><input class="pname" placeholder="Masukkan nama pemesan" oninput="refresh()">
- <div class="orders"></div><button class="soft addorder" onclick="addOrder(this)">＋ Tambah Pesanan</button>`;
- document.getElementById("people").appendChild(el);addOrder(el.querySelector(".addorder"));renumber();refresh();
+ <div class="orders">
+ ${['Makanan','Minuman','Cemilan'].map(cat=>`<div class="order" data-category="${cat}"><div class="order-fields"><div><label>${cat}</label><select class="itemname" data-category="${cat}" onchange="refresh()"><option value="">Pilih ${cat.toLowerCase()}</option></select></div><div><label>Jumlah</label><input class="qty" type="number" min="1" step="1" value="1" oninput="refresh()"></div></div></div>`).join('')}
+ </div>`;
+ document.getElementById("people").appendChild(el);renumber();refreshProductChoices();refresh();
 }
 function addOrder(btn){
  const holder=btn.parentElement.querySelector(".orders"),row=document.createElement("div");row.className="order";
@@ -169,11 +171,11 @@ function addOrder(btn){
  holder.appendChild(row);refresh();
 }
 function getPeople(){
- return [...document.querySelectorAll(".person")].map(el=>({name:el.querySelector(".pname").value.trim(),orders:[...el.querySelectorAll(".order")].map(r=>({category:"Lainnya",item:r.querySelector(".itemname").value.trim(),qty:Math.max(0,parseInt(r.querySelector(".qty").value)||0)})).filter(x=>x.item&&x.qty>0)}));
+ return [...document.querySelectorAll(".person")].map(el=>({name:el.querySelector(".pname").value.trim(),orders:[...el.querySelectorAll(".order")].map(r=>({category:r.dataset.category||"Lainnya",item:r.querySelector(".itemname").value.trim(),qty:Math.max(0,parseInt(r.querySelector(".qty").value)||0)})).filter(x=>x.item&&x.qty>0)}));
 }
 function refresh(){
  const people=getPeople(),valid=people.filter(p=>p.name||p.orders.length);
- document.getElementById("receiptPeople").innerHTML=(valid.length?valid.map((p,i)=>`<h4>${esc(p.name||"Pemesan "+(i+1))}</h4>${p.orders.length?p.orders.map(o=>`<div class="line"><span>${esc(o.item)}</span><strong>× ${o.qty}</strong></div>`).join(""):'<p style="font-size:11px">Belum ada rincian pesanan</p>'}`).join(""):"<p>Belum ada pemesan.</p>")+(document.getElementById("orderNote").value.trim()?`<div class="receipt-note"><strong>CATATAN PEMESANAN</strong><br>${esc(document.getElementById("orderNote").value.trim())}</div>`:"");
+ document.getElementById("receiptPeople").innerHTML=(valid.length?valid.map((p,i)=>`<h4>${esc(p.name||"Pemesan "+(i+1))}</h4>${p.orders.length?p.orders.map(o=>`<div class="line"><span><small style="color:#766e7b">${esc(o.category)}</small><br>${esc(o.item)}</span><strong>× ${o.qty}</strong></div>`).join(""):'<p style="font-size:11px">Belum ada rincian pesanan</p>'}`).join(""):"<p>Belum ada pemesan.</p>")+(document.getElementById("orderNote").value.trim()?`<div class="receipt-note"><strong>CATATAN PEMESANAN</strong><br>${esc(document.getElementById("orderNote").value.trim())}</div>`:"");
  document.getElementById("imagePreview").hidden=true;
 }
 function renumber(){[...document.querySelectorAll(".person")].forEach((el,i)=>el.querySelector(".person-head strong").textContent="PEMESAN "+(i+1));}
@@ -191,7 +193,7 @@ function makeOrderImage(){
  content.push({type:"title",text:"JorTian Food"},{type:"sub",text:"DAFTAR PEMESANAN"},{type:"tagline",text:"Pesanan dari "+people.map(p=>p.name).filter(Boolean).join(", ")},{type:"rule"});
  people.forEach((p,i)=>{
    content.push({type:"person",text:p.name||("Pemesan "+(i+1))});
-   if(p.orders.length){p.orders.forEach(o=>content.push({type:"item",name:o.item,qty:o.qty}));}
+   if(p.orders.length){p.orders.forEach(o=>content.push({type:"item",name:o.category+" - "+o.item,qty:o.qty}));}
    else content.push({type:"empty",text:"Belum ada rincian pesanan"});
    content.push({type:"space"});
  });
@@ -250,7 +252,7 @@ async function shareImage(){
 addPerson();refresh();
 </script><script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=buyer-simple-order-v6-0").catch(()=>{}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=buyer-simple-order-v6-1").catch(()=>{}));
 }
 </script>
 <script>
