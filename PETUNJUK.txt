@@ -1,16 +1,14 @@
-JT FOOD PEMBELI V6 - LOGIN PASSWORD SAJA
+JT FOOD V6.3 – LOGIN LANGSUNG
 
-1. Upload seluruh isi folder ini ke root repository GitHub Pages.
-2. Tekan MULAI pada splash screen.
-3. Pilih Masuk sebagai Pembeli atau Masuk sebagai Admin (ikon gembok).
-4. Login cukup dengan password; kolom username sudah dihilangkan.
+Perubahan:
+- Setelah splash screen, langsung tampil satu halaman login.
+- Tersedia kolom Password Pembeli dan Password Admin.
+- Password Pembeli: 6640
+- Password Admin: admin
+- Isi salah satu kolom password saja, lalu tekan Masuk.
+- Judul JorTian Food diberi kotak ungu muda dengan tulisan putih.
+- Form pesanan per kategori Makanan, Minuman, dan Cemilan tetap dipertahankan dari V6.2.
 
-Password demo:
-Pembeli: pembeli
-Admin: admin
+Upload seluruh isi folder jtfood_v6 ke root repository GitHub Pages dan replace file dengan nama yang sama.
 
-Admin dapat mengelola menu Makanan, Minuman, dan Cemilan. Data katalog disimpan di localStorage browser/perangkat ini. Tanpa Google Apps Script/database online, perubahan katalog tidak otomatis tersinkron ke HP lain.
-
-PENTING: Ikon gembok hanya penanda akses Admin. Password yang tertanam di HTML bukan keamanan produksi. Gunakan hanya untuk prototipe/pengujian.
-
-Revisi: halaman Login Pembeli dan Login Admin memakai latar gradasi ungu-pink dan kartu putih mengikuti halaman pilihan akses.
+Catatan: password di aplikasi HTML lokal adalah pengaman sederhana untuk prototipe, bukan autentikasi server yang aman. Katalog disimpan lokal pada browser/perangkat.
