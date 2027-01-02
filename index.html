@@ -50,18 +50,17 @@ button{border:0;border-radius:9px;padding:10px 13px;font-weight:bold;cursor:poin
 body.jt-waiting{overflow:hidden}
 </style>
 
-<style id="jt-login-design-v2">
+<style id="jt-login-design-v3">
 .auth-wrap{min-height:100vh;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:28px 20px;background:linear-gradient(155deg,#4b1686 0%,#8528a8 48%,#d34eaa 100%)}
-.auth-card{box-sizing:border-box;width:100%;max-width:600px;background:#fffaff;border-radius:34px;padding:42px 38px 36px;box-shadow:0 16px 38px #260b3b38;color:#54236f}
-.auth-brand{text-align:center;font-size:clamp(30px,6vw,44px);font-weight:800;line-height:1.2;margin:0 0 12px;color:#54236f}
-.auth-subtitle{text-align:center;font-size:clamp(14px,3vw,19px);font-weight:700;color:#77717b;margin:0 0 34px}
-.auth-card h2{font-size:clamp(20px,4vw,26px);margin:0 0 20px;color:#54236f}
-.auth-card label{font-size:15px;margin:14px 0 8px;color:#77717b}
-.auth-card input{box-sizing:border-box;width:100%;min-height:62px;border:2px solid #e8e3eb;border-radius:17px;padding:14px 18px;font-size:18px;background:#fff}
-.auth-submit{display:block;width:100%;min-height:62px;margin-top:24px;border-radius:17px;background:#54236f;color:white;font-size:20px;font-weight:800}
-.auth-back{display:block;width:100%;min-height:48px;margin-top:12px;border-radius:15px;background:#f3e8f6;color:#54236f;font-size:15px;font-weight:700}
+.auth-card{box-sizing:border-box;width:100%;max-width:600px;background:#fffaff;border-radius:34px;padding:34px 30px 30px;box-shadow:0 16px 38px #260b3b38;color:#54236f}
+.auth-brand{text-align:center;background:#b987cf;color:#fff;border-radius:18px;padding:16px 12px;font-size:clamp(27px,6vw,40px);font-weight:800;line-height:1.2;margin:0 0 26px}
+.auth-subtitle{text-align:center;font-size:clamp(14px,3vw,18px);font-weight:700;color:#77717b;margin:0 0 25px}
+.auth-card h2{font-size:clamp(19px,4vw,24px);margin:20px 0 12px;color:#54236f}
+.auth-card label{font-size:15px;margin:12px 0 7px;color:#77717b}
+.auth-card input{box-sizing:border-box;width:100%;min-height:58px;border:2px solid #e8e3eb;border-radius:15px;padding:13px 16px;font-size:18px;background:#fff}
+.auth-submit{display:block;width:100%;min-height:60px;margin-top:22px;border-radius:16px;background:#54236f;color:white;font-size:20px;font-weight:800}
 .auth-card .muted{text-align:center;margin-top:12px}
-@media(max-width:520px){.auth-card{padding:38px 24px 30px;border-radius:30px}.auth-subtitle{margin-bottom:30px}.auth-card input{min-height:60px}}
+@media(max-width:520px){.auth-card{padding:30px 22px 26px;border-radius:28px}.auth-brand{border-radius:15px;margin-bottom:22px}.auth-card input{min-height:56px}}
 </style>
 
 </head>
@@ -79,7 +78,7 @@ body.jt-waiting{overflow:hidden}
   <button class="access-admin" onclick="openAdminLogin()">🔒 Masuk sebagai Admin</button>
  </div>
 </section>
-<section id="loginScreen" class="auth-wrap" hidden><div class="auth-card"><div class="auth-brand">🍜 JorTian Food</div><p class="auth-subtitle">Selamat datang, silakan masukkan password</p><h2>Login Pembeli</h2><label for="buyerPass">Password Pembeli</label><input id="buyerPass" type="password" autocomplete="current-password" placeholder="Masukkan password pembeli" onkeydown="if(event.key==='Enter')loginBuyer()"><button class="auth-submit" onclick="loginBuyer()">Masuk</button><button class="auth-back" onclick="backLogin()">← Kembali ke pilihan akses</button><p class="muted" id="loginMsg"></p></div></section>
+<section id="loginScreen" class="auth-wrap" hidden><div class="auth-card"><div class="auth-brand">🍜 JorTian Food</div><p class="auth-subtitle">Masukkan password sesuai akses</p><h2>Login Pembeli</h2><label for="buyerPass">Password Pembeli</label><input id="buyerPass" type="password" autocomplete="off" placeholder="Masukkan password pembeli" onkeydown="if(event.key==='Enter')loginCombined()"><h2>Login Admin</h2><label for="adminPassDirect">Password Admin</label><input id="adminPassDirect" type="password" autocomplete="off" placeholder="Masukkan password admin" onkeydown="if(event.key==='Enter')loginCombined()"><button class="auth-submit" onclick="loginCombined()">Masuk</button><p class="muted" id="loginMsg"></p></div></section>
 <section id="adminLogin" class="auth-wrap" hidden><div class="auth-card"><div class="auth-brand">🍜 JorTian Food</div><p class="auth-subtitle">Area khusus pengelola menu</p><h2>🔒 Login Admin</h2><label for="adminPass">Password Admin</label><input id="adminPass" type="password" autocomplete="current-password" placeholder="Masukkan password admin" onkeydown="if(event.key==='Enter')loginAdmin()"><button class="auth-submit" onclick="loginAdmin()">Masuk Admin</button><button class="auth-back" onclick="backLogin()">← Kembali ke pilihan akses</button><p class="muted" id="adminMsg"></p></div></section>
 <section id="adminScreen" class="wrap" hidden><div class="panel"><div class="actions"><h2 style="flex:1">Kelola Daftar Menu</h2><button class="soft" onclick="logout()">Keluar</button></div><p class="muted">Menu disimpan di perangkat/browser ini.</p><div id="adminCategories"></div></div></section>
 <div class="wrap" id="buyerApp" hidden>
@@ -119,8 +118,28 @@ function renderAdmin(){document.getElementById('adminCategories').innerHTML=Obje
 function addMenu(cat){let v=document.getElementById('new-'+cat).value.trim();if(!v)return;catalog[cat].push(v);saveCatalog();renderAdmin();}
 function editMenu(cat,i,v){catalog[cat][i]=v.trim();saveCatalog();}
 function deleteMenu(cat,i){if(confirm('Hapus menu ini?')){catalog[cat].splice(i,1);saveCatalog();renderAdmin();}}
-function refreshProductChoices(){document.querySelectorAll('.itemname').forEach(sel=>{const cat=sel.dataset.category;const old=sel.value;const items=catalog[cat]||[];sel.innerHTML='<option value="">Pilih '+cat.toLowerCase()+'</option>'+items.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');if(items.includes(old))sel.value=old;});}
-function loginBuyer(){if(document.getElementById('buyerPass').value==='pembeli'){ document.getElementById('loginScreen').hidden=true;document.getElementById('buyerApp').hidden=false;document.getElementById('mainHeader').style.display='';refreshProductChoices();}else document.getElementById('loginMsg').textContent='Password pembeli salah.';}
+function refreshProductChoices(){
+ // Setiap dropdown hanya menampilkan menu dari kategori miliknya.
+ document.querySelectorAll('#people .itemname').forEach(sel=>{
+   const cat=sel.dataset.category;
+   if(!cat || !['Makanan','Minuman','Cemilan'].includes(cat)) return;
+   const old=sel.value;
+   const items=Array.isArray(catalog[cat])?catalog[cat]:[];
+   sel.innerHTML='<option value="">Pilih '+cat.toLowerCase()+'</option>'+items.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');
+   if(items.includes(old)) sel.value=old;
+ });
+}
+function loginBuyer(){if(document.getElementById('buyerPass').value==='6640'){ document.getElementById('loginScreen').hidden=true;document.getElementById('buyerApp').hidden=false;document.getElementById('mainHeader').style.display='';refreshProductChoices();}else document.getElementById('loginMsg').textContent='Password pembeli salah.';}
+function loginCombined(){
+ const bp=document.getElementById('buyerPass').value;
+ const ap=document.getElementById('adminPassDirect').value;
+ const msg=document.getElementById('loginMsg');
+ msg.textContent='';
+ if(bp==='6640' && !ap){document.getElementById('loginScreen').hidden=true;document.getElementById('buyerApp').hidden=false;document.getElementById('mainHeader').style.display='';refreshProductChoices();return;}
+ if(ap==='admin' && !bp){document.getElementById('loginScreen').hidden=true;document.getElementById('adminScreen').hidden=false;renderAdmin();return;}
+ if(bp==='6640' && ap==='admin'){msg.textContent='Isi salah satu password saja, sesuai akses yang dipilih.';return;}
+ msg.textContent='Password tidak sesuai. Periksa password Pembeli atau Admin.';
+}
 function loginAdmin(){if(document.getElementById('adminPass').value==='admin'){ document.getElementById('adminLogin').hidden=true;document.getElementById('adminScreen').hidden=false;renderAdmin();}else document.getElementById('adminMsg').textContent='Password Admin salah.';}
 function openBuyerLogin(){document.getElementById('accessScreen').hidden=true;document.getElementById('loginScreen').hidden=false;}
 function openAdminLogin(){document.getElementById('accessScreen').hidden=true;document.getElementById('adminLogin').hidden=false;}
@@ -163,12 +182,10 @@ function addPerson(){
  <div class="orders">
  ${['Makanan','Minuman','Cemilan'].map(cat=>`<div class="order" data-category="${cat}"><div class="order-fields"><div><label>${cat}</label><select class="itemname" data-category="${cat}" onchange="refresh()"><option value="">Pilih ${cat.toLowerCase()}</option></select></div><div><label>Jumlah</label><input class="qty" type="number" min="1" step="1" value="1" oninput="refresh()"></div></div></div>`).join('')}
  </div>`;
- document.getElementById("people").appendChild(el);renumber();refreshProductChoices();refresh();
-}
-function addOrder(btn){
- const holder=btn.parentElement.querySelector(".orders"),row=document.createElement("div");row.className="order";
- row.innerHTML=`<div class="order-fields"><div><label>Pesanan</label><select class="itemname" onchange="refresh()"><option value="">Pilih menu</option></select></div><div><label>Jumlah</label><input class="qty" type="number" min="1" step="1" value="1" oninput="refresh()"></div><button class="danger remove" title="Hapus pesanan" onclick="this.closest('.order').remove();refresh()">×</button></div>`;
- holder.appendChild(row);refresh();
+ document.getElementById("people").appendChild(el);
+ renumber();
+ refreshProductChoices();
+ refresh();
 }
 function getPeople(){
  return [...document.querySelectorAll(".person")].map(el=>({name:el.querySelector(".pname").value.trim(),orders:[...el.querySelectorAll(".order")].map(r=>({category:r.dataset.category||"Lainnya",item:r.querySelector(".itemname").value.trim(),qty:Math.max(0,parseInt(r.querySelector(".qty").value)||0)})).filter(x=>x.item&&x.qty>0)}));
@@ -252,13 +269,13 @@ async function shareImage(){
 addPerson();refresh();
 </script><script>
 if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=buyer-simple-order-v6-1").catch(()=>{}));
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=jtfood-v6-3-direct-login").catch(()=>{}));
 }
 </script>
 <script>
 document.getElementById("jtStart")?.addEventListener("click",()=>{
   const splash=document.getElementById("jtSplash"); if(splash) splash.remove();
-  document.body.classList.remove("jt-waiting"); document.getElementById('accessScreen').hidden=false;
+  document.body.classList.remove("jt-waiting"); document.getElementById('loginScreen').hidden=false;
 });
 </script>
 </body></html>
